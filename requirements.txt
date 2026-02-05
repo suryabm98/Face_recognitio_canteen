@@ -1,0 +1,43 @@
+# Django core framework
+Django
+
+# Database adapter (PostgreSQL or SQLite)
+psycopg2-binary==2.9.9
+
+# Image processing and CV
+opencv-python==4.10.0.84
+Pillow==10.4.0
+numpy==1.26.4
+
+# Deep Learning
+torch==2.3.1
+torchvision==0.18.1
+facenet-pytorch==2.5.3
+
+# YOLOv8 for object detection
+ultralytics==8.2.58
+
+# Django utilities
+asgiref==3.8.1
+sqlparse==0.5.1
+
+# Optional (only if you use REST APIs)
+djangorestframework==3.15.2
+
+# For environment variables (optional but recommended)
+python-dotenv==1.0.1
+
+# Timezone and date utilities (optional)
+pytz==2024.1
+
+python-decouple
+
+# database
+
+mysqlclient
+
+
+# Arcface instead of facenet library
+insightface
+
+onnxruntime

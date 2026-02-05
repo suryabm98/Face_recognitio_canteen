@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Intime Camera</title>
+
+    <style>
+        body {
+            background-color: #121212;
+            color: #f5f5f5;
+            font-family: "Poppins", sans-serif;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            font-size: 36px;
+            font-weight: 600;
+            color: #00e0ff;
+        }
+
+        /* 🔥 2-column grid for camera cards */
+        .camera-container {
+            /* width: 95%; */
+            /* max-width: 900px; */
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 2 columns */
+            gap: 25px;
+        }
+
+        .camera-card {
+            background: #1e1e1e;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0px 0px 20px rgba(0, 255, 255, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+        }
+
+        .camera-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0px 0px 25px rgba(0, 255, 255, 0.2);
+        }
+
+        .camera-title {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #00eaff;
+            font-weight: 500;
+        }
+
+        .camera-feed {
+            width: 80%;
+            /* height: 950px; */
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid #00eaff;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Intime Cameras</h1>
+
+    {% if cameras %}
+    <div class="camera-card">
+        <!-- <h3 class="camera-title">{{ cameras }}</h3> -->
+        <img src="{% url 'In_time_video_feed' %}" class="camera-feed" />
+    </div>
+    {% else %}
+        <p>No cameras found.</p>
+    {% endif %}
+
+
+    <!-- <div class="camera-container">
+        {% for cam in cameras %}
+        <div class="camera-card">
+            <h3 class="camera-title">{{ cam }}</h3>
+            <img src="{% url 'In_time_video_feed' %}" class="camera-feed" />
+        </div>
+        {% empty %}
+        <p>No cameras found.</p>
+        {% endfor %}
+    </div> -->
+
+</body>
+</html>

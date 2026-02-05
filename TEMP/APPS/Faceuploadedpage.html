@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <title>Upload Face Image</title>
+    <link rel="stylesheet" href="{% static 'css/Faceuploadpage.css' %}">
+</head>
+
+<body>
+    <div class="container">
+        <div class="card">
+            <h2>Upload Face Image</h2>
+
+            <form method="POST" enctype="multipart/form-data" action="{% url 'upload_face_embedding' %}">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>First Name</label>
+                    <input type="text" name="first_name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Last Name</label>
+                    <input type="text" name="last_name">
+                </div>
+
+                <div class="form-group">
+                    <label>Employee No</label>
+                    <input type="text" name="employee_no">
+                </div>
+
+                <div class="form-group">
+                    <label>Gender</label>
+                    <select name="gender" required>
+                        <option value="">-- Select --</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Face Image</label>
+                    <input type="file" name="face_image" accept="image/*" required>
+                </div>
+
+                <button type="submit">Upload & Register</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

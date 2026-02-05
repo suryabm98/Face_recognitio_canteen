@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Outtime Camera</title>
+</head>
+<body style="background-color:#202020; color:white; text-align:center;">
+    <h1>Outtime</h1>
+    {% for cam in cameras %}
+        <div style="margin:20px;">
+            <h3>{{ cam }}</h3>
+            <img src="{% url 'Out_time_video_feed' %}" width="1000" height="800" />
+        </div>
+    {% empty %}
+        <p>No cameras found.</p>
+    {% endfor %}
+</body>
+</html>
+
